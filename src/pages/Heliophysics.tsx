@@ -101,10 +101,10 @@ function createIntensityTexture() {
       const ny = (y / size - 0.5) * 2.0;
 
       const r = Math.sqrt(nx * nx + ny * ny);
-      const tail = Math.max(0, -nx);
-      const daysideCompression = Math.exp(-((nx - 0.05) ** 2) / 0.42 - (ny ** 2) / 0.26);
+      const tail = Math.max(0, nx);
+      const daysideCompression = Math.exp(-((nx + 0.05) ** 2) / 0.42 - (ny ** 2) / 0.26);
       const ring = Math.exp(-((r - 0.42) ** 2) / 0.018);
-      const tailSheet = Math.exp(-(ny * ny) / 0.035) * Math.exp(-Math.max(nx, 0) * 3.0) * tail;
+      const tailSheet = Math.exp(-(ny * ny) / 0.035) * Math.exp(-Math.max(-nx, 0) * 3.0) * tail;
 
       let v = 0.18 + 0.65 * daysideCompression + 0.45 * ring + 0.35 * tailSheet;
       v = Math.max(0, Math.min(1, v));
