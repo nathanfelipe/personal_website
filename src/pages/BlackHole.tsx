@@ -377,7 +377,7 @@ const BlackHole = () => {
         Back
       </Link>
 
-      <div className="absolute bottom-6 left-6 bg-black/70 backdrop-blur-sm rounded-2xl p-5 space-y-4 text-white/80 text-xs z-10 min-w-[220px]">
+      <div className="absolute top-20 left-6 bg-black/70 backdrop-blur-sm rounded-2xl p-5 space-y-4 text-white/80 text-xs z-10 min-w-[220px]">
         <h3 className="text-sm font-serif text-white tracking-wide">Black Hole</h3>
         
         <label className="flex items-center justify-between gap-3">
