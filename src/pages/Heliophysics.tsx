@@ -474,7 +474,7 @@ const Magnetosphere = () => {
   }, [showPlane, showFieldLines, planeOpacity]);
 
   return (
-    <div className="relative w-screen h-screen overflow-hidden bg-[#02021f]">
+    <div className="relative w-full h-[85vh] overflow-hidden bg-[#02021f] rounded-2xl">
       <div ref={mountRef} className="absolute inset-0" />
 
       <Link
