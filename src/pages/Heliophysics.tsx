@@ -328,14 +328,28 @@ const Magnetosphere = () => {
     sun.position.set(-9.5, 4.2, -6.2);
     scene.add(sun);
 
+    // Soft circular glow around the sun (radial-gradient sprite so it doesn't
+    // render as a square cutting through the sphere)
+    const glowCanvas = document.createElement("canvas");
+    glowCanvas.width = 256;
+    glowCanvas.height = 256;
+    const gctx = glowCanvas.getContext("2d")!;
+    const ggrad = gctx.createRadialGradient(128, 128, 0, 128, 128, 128);
+    ggrad.addColorStop(0, "rgba(255,180,60,0.55)");
+    ggrad.addColorStop(0.4, "rgba(255,120,20,0.25)");
+    ggrad.addColorStop(1, "rgba(255,80,0,0)");
+    gctx.fillStyle = ggrad;
+    gctx.fillRect(0, 0, 256, 256);
+
     const sunGlow = new THREE.Sprite(
       new THREE.SpriteMaterial({
-        color: "#ff9c1a",
+        map: new THREE.CanvasTexture(glowCanvas),
         transparent: true,
-        opacity: 0.28,
+        depthWrite: false,
+        blending: THREE.AdditiveBlending,
       })
     );
-    sunGlow.scale.set(2.0, 2.0, 1);
+    sunGlow.scale.set(2.4, 2.4, 1);
     sunGlow.position.copy(sun.position);
     scene.add(sunGlow);
 
