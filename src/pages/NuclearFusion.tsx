@@ -381,7 +381,7 @@ const Stellarator = () => {
     mount.appendChild(renderer.domElement);
 
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color("#000000");
+    scene.background = new THREE.Color("#0e1422");
 
     const camera = new THREE.PerspectiveCamera(
       48,
@@ -408,14 +408,8 @@ const Stellarator = () => {
     gold.position.set(0.0, 3.6, -5.0);
     scene.add(gold);
 
-    const starSphere = new THREE.Mesh(
-      new THREE.SphereGeometry(80, 48, 48),
-      new THREE.MeshBasicMaterial({
-        map: createStarTexture(),
-        side: THREE.BackSide,
-      })
-    );
-    scene.add(starSphere);
+    // Background stars removed per design
+
 
     const majorRadius = 2.25;
     const minorRadius = 0.48;
@@ -482,12 +476,16 @@ const Stellarator = () => {
 
     const coilMaterials = [
       new THREE.MeshStandardMaterial({
-        color: "#f0c338",
+        color: "#ffd86b",
+        emissive: "#7a5a10",
+        emissiveIntensity: 0.6,
         roughness: 0.25,
         metalness: 0.85,
       }),
       new THREE.MeshStandardMaterial({
-        color: "#333844",
+        color: "#c8d0e0",
+        emissive: "#3a4358",
+        emissiveIntensity: 0.5,
         roughness: 0.2,
         metalness: 0.9,
       }),
@@ -785,7 +783,7 @@ const Stellarator = () => {
         Magnetic Confinement · Stellarator
       </div>
 
-      <div className="absolute bottom-6 left-6 bg-black/70 backdrop-blur-sm rounded-2xl p-5 space-y-4 text-white/80 text-xs z-10 min-w-[250px]">
+      <div className="absolute top-20 right-6 bg-black/70 backdrop-blur-sm rounded-2xl p-5 space-y-4 text-white/80 text-xs z-10 min-w-[250px]">
         <h3 className="text-sm font-serif text-white tracking-wide">
           Stellarator Plasma
         </h3>
