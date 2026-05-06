@@ -783,7 +783,7 @@ const Stellarator = () => {
         Magnetic Confinement · Stellarator
       </div>
 
-      <div className="absolute top-20 right-6 bg-black/70 backdrop-blur-sm rounded-2xl p-5 space-y-4 text-white/80 text-xs z-10 min-w-[250px]">
+      <div className="absolute top-20 left-6 bg-black/70 backdrop-blur-sm rounded-2xl p-5 space-y-4 text-white/80 text-xs z-10 min-w-[250px]">
         <h3 className="text-sm font-serif text-white tracking-wide">
           Stellarator Plasma
         </h3>
