@@ -500,7 +500,7 @@ const Magnetosphere = () => {
         GSM Coordinates · Educational Magnetosphere
       </div>
 
-      <div className="absolute bottom-6 left-6 bg-[#0b102e]/80 border border-white/10 backdrop-blur-md rounded-2xl p-5 space-y-4 text-white/80 text-xs z-10 min-w-[250px]">
+      <div className="absolute top-20 left-6 bg-[#0b102e]/80 border border-white/10 backdrop-blur-md rounded-2xl p-5 space-y-4 text-white/80 text-xs z-10 min-w-[250px]">
         <h3 className="text-sm font-serif text-white tracking-wide">
           Earth Magnetosphere
         </h3>
