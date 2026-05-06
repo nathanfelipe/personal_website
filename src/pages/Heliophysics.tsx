@@ -267,19 +267,30 @@ const Magnetosphere = () => {
       depthWrite: false,
     });
 
+    // Sun position (defined later but we need direction now for plane alignment)
+    const sunPos = new THREE.Vector3(-9.5, 4.2, -6.2);
+    // Angle around Y axis so the texture's +x (anti-sun / magnetotail) points
+    // opposite to the sun's projection on the XZ plane.
+    const sunAngle = Math.atan2(-sunPos.z, -sunPos.x); // sun direction angle
+    const antiSunAngle = sunAngle + Math.PI;
+
+    const planeGroup = new THREE.Group();
+    planeGroup.rotation.y = antiSunAngle;
+    scene.add(planeGroup);
+
     const plane = new THREE.Mesh(
       new THREE.PlaneGeometry(14, 14, 80, 80),
       planeMaterial
     );
     plane.rotation.x = -Math.PI / 2;
     plane.position.y = -0.04;
-    scene.add(plane);
+    planeGroup.add(plane);
 
     const grid = new THREE.GridHelper(14, 14, "#ffffff", "#ffffff");
     grid.material.transparent = true;
     grid.material.opacity = 0.12;
     grid.position.y = -0.035;
-    scene.add(grid);
+    planeGroup.add(grid);
 
     const earth = new THREE.Mesh(
       new THREE.SphereGeometry(1, 96, 96),
@@ -325,7 +336,7 @@ const Magnetosphere = () => {
         map: createSunTexture(),
       })
     );
-    sun.position.set(-9.5, 4.2, -6.2);
+    sun.position.copy(sunPos);
     scene.add(sun);
 
     // Soft circular glow around the sun (radial-gradient sprite so it doesn't
@@ -489,7 +500,7 @@ const Magnetosphere = () => {
         GSM Coordinates · Educational Magnetosphere
       </div>
 
-      <div className="absolute bottom-6 left-6 bg-[#0b102e]/80 border border-white/10 backdrop-blur-md rounded-2xl p-5 space-y-4 text-white/80 text-xs z-10 min-w-[250px]">
+      <div className="absolute top-20 left-6 bg-[#0b102e]/80 border border-white/10 backdrop-blur-md rounded-2xl p-5 space-y-4 text-white/80 text-xs z-10 min-w-[250px]">
         <h3 className="text-sm font-serif text-white tracking-wide">
           Earth Magnetosphere
         </h3>
