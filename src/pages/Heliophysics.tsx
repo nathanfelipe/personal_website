@@ -57,29 +57,27 @@ function createSunTexture() {
   canvas.height = size;
   const ctx = canvas.getContext("2d")!;
 
-  const cx = size / 2;
-  const cy = size / 2;
-  const r = size * 0.42;
+  // Fill entire canvas so the sphere has full coverage (no transparent/dark wedge)
+  ctx.fillStyle = "#ff7a00";
+  ctx.fillRect(0, 0, size, size);
 
-  const grad = ctx.createRadialGradient(cx, cy, 0, cx, cy, r);
-  grad.addColorStop(0, "#fff6a0");
-  grad.addColorStop(0.35, "#ffb000");
-  grad.addColorStop(0.7, "#ff5a00");
-  grad.addColorStop(1, "#7c1600");
+  // Procedural granulation across the whole texture
+  for (let i = 0; i < 9000; i++) {
+    const x = Math.random() * size;
+    const y = Math.random() * size;
+    const r = 60 + Math.floor(Math.random() * 80);
+    const g = 80 + Math.floor(Math.random() * 140);
+    const alpha = 0.15 + Math.random() * 0.35;
+    ctx.fillStyle = `rgba(255,${g + 60},${r > 120 ? 60 : 0},${alpha})`;
+    ctx.fillRect(x, y, 2 + Math.random() * 2, 2 + Math.random() * 2);
+  }
 
-  ctx.fillStyle = grad;
-  ctx.beginPath();
-  ctx.arc(cx, cy, r, 0, Math.PI * 2);
-  ctx.fill();
-
-  for (let i = 0; i < 5000; i++) {
-    const a = Math.random() * Math.PI * 2;
-    const rr = Math.sqrt(Math.random()) * r;
-    const x = cx + Math.cos(a) * rr;
-    const y = cy + Math.sin(a) * rr;
-    const alpha = 0.08 + Math.random() * 0.2;
-    ctx.fillStyle = `rgba(255,${120 + Math.random() * 120},0,${alpha})`;
-    ctx.fillRect(x, y, 2, 2);
+  // Bright highlights
+  for (let i = 0; i < 1500; i++) {
+    const x = Math.random() * size;
+    const y = Math.random() * size;
+    ctx.fillStyle = `rgba(255,240,180,${0.2 + Math.random() * 0.4})`;
+    ctx.fillRect(x, y, 1.5, 1.5);
   }
 
   return new THREE.CanvasTexture(canvas);
