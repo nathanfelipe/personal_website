@@ -57,29 +57,27 @@ function createSunTexture() {
   canvas.height = size;
   const ctx = canvas.getContext("2d")!;
 
-  const cx = size / 2;
-  const cy = size / 2;
-  const r = size * 0.42;
+  // Fill entire canvas so the sphere has full coverage (no transparent/dark wedge)
+  ctx.fillStyle = "#ff7a00";
+  ctx.fillRect(0, 0, size, size);
 
-  const grad = ctx.createRadialGradient(cx, cy, 0, cx, cy, r);
-  grad.addColorStop(0, "#fff6a0");
-  grad.addColorStop(0.35, "#ffb000");
-  grad.addColorStop(0.7, "#ff5a00");
-  grad.addColorStop(1, "#7c1600");
+  // Procedural granulation across the whole texture
+  for (let i = 0; i < 9000; i++) {
+    const x = Math.random() * size;
+    const y = Math.random() * size;
+    const r = 60 + Math.floor(Math.random() * 80);
+    const g = 80 + Math.floor(Math.random() * 140);
+    const alpha = 0.15 + Math.random() * 0.35;
+    ctx.fillStyle = `rgba(255,${g + 60},${r > 120 ? 60 : 0},${alpha})`;
+    ctx.fillRect(x, y, 2 + Math.random() * 2, 2 + Math.random() * 2);
+  }
 
-  ctx.fillStyle = grad;
-  ctx.beginPath();
-  ctx.arc(cx, cy, r, 0, Math.PI * 2);
-  ctx.fill();
-
-  for (let i = 0; i < 5000; i++) {
-    const a = Math.random() * Math.PI * 2;
-    const rr = Math.sqrt(Math.random()) * r;
-    const x = cx + Math.cos(a) * rr;
-    const y = cy + Math.sin(a) * rr;
-    const alpha = 0.08 + Math.random() * 0.2;
-    ctx.fillStyle = `rgba(255,${120 + Math.random() * 120},0,${alpha})`;
-    ctx.fillRect(x, y, 2, 2);
+  // Bright highlights
+  for (let i = 0; i < 1500; i++) {
+    const x = Math.random() * size;
+    const y = Math.random() * size;
+    ctx.fillStyle = `rgba(255,240,180,${0.2 + Math.random() * 0.4})`;
+    ctx.fillRect(x, y, 1.5, 1.5);
   }
 
   return new THREE.CanvasTexture(canvas);
@@ -101,10 +99,10 @@ function createIntensityTexture() {
       const ny = (y / size - 0.5) * 2.0;
 
       const r = Math.sqrt(nx * nx + ny * ny);
-      const tail = Math.max(0, -nx);
-      const daysideCompression = Math.exp(-((nx - 0.05) ** 2) / 0.42 - (ny ** 2) / 0.26);
+      const tail = Math.max(0, nx);
+      const daysideCompression = Math.exp(-((nx + 0.05) ** 2) / 0.42 - (ny ** 2) / 0.26);
       const ring = Math.exp(-((r - 0.42) ** 2) / 0.018);
-      const tailSheet = Math.exp(-(ny * ny) / 0.035) * Math.exp(-Math.max(nx, 0) * 3.0) * tail;
+      const tailSheet = Math.exp(-(ny * ny) / 0.035) * Math.exp(-Math.max(-nx, 0) * 3.0) * tail;
 
       let v = 0.18 + 0.65 * daysideCompression + 0.45 * ring + 0.35 * tailSheet;
       v = Math.max(0, Math.min(1, v));
@@ -206,7 +204,7 @@ const Magnetosphere = () => {
       0.1,
       200
     );
-    camera.position.set(6.5, 5.3, 8.8);
+    camera.position.set(0, 6, 12);
 
     const renderer = new THREE.WebGLRenderer({
       antialias: true,
@@ -330,14 +328,28 @@ const Magnetosphere = () => {
     sun.position.set(-9.5, 4.2, -6.2);
     scene.add(sun);
 
+    // Soft circular glow around the sun (radial-gradient sprite so it doesn't
+    // render as a square cutting through the sphere)
+    const glowCanvas = document.createElement("canvas");
+    glowCanvas.width = 256;
+    glowCanvas.height = 256;
+    const gctx = glowCanvas.getContext("2d")!;
+    const ggrad = gctx.createRadialGradient(128, 128, 0, 128, 128, 128);
+    ggrad.addColorStop(0, "rgba(255,180,60,0.55)");
+    ggrad.addColorStop(0.4, "rgba(255,120,20,0.25)");
+    ggrad.addColorStop(1, "rgba(255,80,0,0)");
+    gctx.fillStyle = ggrad;
+    gctx.fillRect(0, 0, 256, 256);
+
     const sunGlow = new THREE.Sprite(
       new THREE.SpriteMaterial({
-        color: "#ff9c1a",
+        map: new THREE.CanvasTexture(glowCanvas),
         transparent: true,
-        opacity: 0.28,
+        depthWrite: false,
+        blending: THREE.AdditiveBlending,
       })
     );
-    sunGlow.scale.set(2.0, 2.0, 1);
+    sunGlow.scale.set(2.4, 2.4, 1);
     sunGlow.position.copy(sun.position);
     scene.add(sunGlow);
 
