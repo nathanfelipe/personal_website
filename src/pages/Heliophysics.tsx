@@ -204,7 +204,7 @@ const Magnetosphere = () => {
       0.1,
       200
     );
-    camera.position.set(6.5, 5.3, 8.8);
+    camera.position.set(0, 6, 12);
 
     const renderer = new THREE.WebGLRenderer({
       antialias: true,
