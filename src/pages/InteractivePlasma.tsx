@@ -6,7 +6,7 @@ const visualizations = [
     to: "/interactive-plasma/blackhole",
     label: "Black Hole",
     date: "Astrophysics",
-    description: "Schwarzschild black hole with accretion disk and gravitational lensing",
+    description: "Schwarzschild black hole with accretion disk and gravitational lensing (not optimized for phones)",
   },
   {
     to: "/interactive-plasma/heliophysics",
@@ -37,9 +37,7 @@ const InteractivePlasma = () => {
       <div className="space-y-3 mb-12">
         <p className="text-xs tracking-[0.3em] uppercase text-white/50">Interactive Plasma</p>
         <div className="w-12 h-px bg-white/30" />
-        <h1 className="text-2xl md:text-4xl font-serif text-white">
-          GPU-powered plasma visualizations (not optmzd for phones)
-        </h1>
+        <h1 className="text-2xl md:text-4xl font-serif text-white">GPU-powered plasma visualizations</h1>
       </div>
 
       <div className="space-y-0 divide-y divide-white/10">
