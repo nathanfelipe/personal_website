@@ -336,7 +336,7 @@ const Magnetosphere = () => {
         map: createSunTexture(),
       })
     );
-    sun.position.set(-9.5, 4.2, -6.2);
+    sun.position.copy(sunPos);
     scene.add(sun);
 
     // Soft circular glow around the sun (radial-gradient sprite so it doesn't
