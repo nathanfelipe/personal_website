@@ -412,6 +412,12 @@ const BlackHole = () => {
 
         <p className="text-[10px] text-white/30 pt-1">Drag to orbit · Schwarzschild metric</p>
       </div>
+
+      <div className="absolute bottom-6 right-6 bg-black/60 backdrop-blur-sm rounded-2xl p-4 text-white/55 text-xs z-10 max-w-[300px] leading-relaxed">
+        A Schwarzschild black hole bends light around its event horizon,
+        producing a dark shadow ringed by a photon sphere. The glowing disk is
+        accreting matter heated to millions of degrees as it spirals inward.
+      </div>
     </div>
   );
 };
