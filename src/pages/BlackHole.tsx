@@ -178,6 +178,12 @@ vec3 traceRay(vec3 rayOrigin, vec3 rayDirection) {
       break;
     }
   }
+  // If we exited the loop without hitting horizon/disk/maxDistance, the ray
+  // escaped to infinity — sample the star field along its final direction.
+  if (opacity < 0.95) {
+    vec3 starColor = starField(normalize(velocity));
+    col = mix(col, starColor, 1.0 - opacity);
+  }
   return mix(col, col + totalGlow, 0.8);
 }
 
