@@ -5,13 +5,21 @@ import { Label } from "@/components/ui/label";
 import { useState } from "react";
 import { toast } from "sonner";
 
+// Obfuscated to deter scrapers — assembled at runtime
+const EMAIL_USER = ["felipe", "n", "nathan"].join("");
+const EMAIL_DOMAIN = ["gmail", "com"].join(".");
+const getEmail = () => `${EMAIL_USER}\u0040${EMAIL_DOMAIN}`;
+
 const Contact = () => {
   const [form, setForm] = useState({ name: "", email: "", message: "" });
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    toast.success("Message sent! I'll get back to you soon.");
-    setForm({ name: "", email: "", message: "" });
+    const subject = `Website contact from ${form.name}`;
+    const body = `${form.message}\n\n— ${form.name} (${form.email})`;
+    const mailto = `mailto:${getEmail()}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    window.location.href = mailto;
+    toast.success("Opening your email app to send the message…");
   };
 
   return (
