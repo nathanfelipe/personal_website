@@ -25,8 +25,25 @@ import talkScienceSlam2 from "@/assets/talk_scienceslam_2.jpg";
 import talkScienceSlam3 from "@/assets/talk_scienceslam_3.jpg";
 import talkVlasov from "@/assets/talk_vlasov.png";
 import talkTokyo from "@/assets/talk_tokyo.jpg";
+import talkEgu1 from "@/assets/talk_egu_1.jpg";
+import talkEgu2 from "@/assets/talk_egu_2.jpg";
+import talkEgu3 from "@/assets/talk_egu_3.jpg";
+import talkEgu4 from "@/assets/talk_egu_4.jpg";
 
 const talks = [
+  {
+    title: "EGU General Assembly 2025, Vienna",
+    date: "May 2025",
+    excerpt:
+      "Presenting new results on physics-informed neural networks and SINDy applied to the closure problem in kinetic plasma physics.",
+    thumbnail: talkEgu1,
+    content: `This week, I had the opportunity to present some of my latest results at the EGU General Assembly, an impressive event that brought together more than 15,000 participants over the course of the five days in Vienna!!
+
+This time, I shared a new research direction in which I apply physics informed neural networks and sparse identification of nonlinear dynamics to the closure problem in kinetic plasma physics. In particular, I am exploring how symbolic equations for the pressure tensor can be extracted from turbulent magnetic reconnection dynamics. For now we are using particle in cell simulations but the goal is to extend the framework to be used with in-situ satellite data.
+
+It was a great opportunity to discuss these ideas with the broader community. Many thanks to everyone who stopped by, asked questions, and shared ideas ;)`,
+    images: [talkEgu1, talkEgu2, talkEgu3, talkEgu4],
+  },
   {
     title: "Exploring High-Energy Neutrino Observations with Information Field Theory",
     date: "January 2025",
