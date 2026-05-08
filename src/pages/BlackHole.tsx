@@ -328,7 +328,7 @@ const BlackHole = () => {
       gl.uniform1f(uniforms.uMass, mass);
       gl.uniform1f(uniforms.uDiskIntensity, diskIntensity);
       gl.uniform1f(uniforms.uGlowIntensity, 1.0);
-      gl.uniform1f(uniforms.uStarBrightness, 2.5);
+      gl.uniform1f(uniforms.uStarBrightness, 1.4);
       gl.uniform1f(uniforms.uTime, time);
       gl.uniform2f(uniforms.uResolution, canvas.width, canvas.height);
       gl.uniform3f(uniforms.uCameraPosition, camX, camY, camZ);
