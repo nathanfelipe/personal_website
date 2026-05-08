@@ -55,18 +55,25 @@ vec3 starField(vec3 direction) {
     0.5 + atan(direction.z, direction.x) / (2.0 * PI),
     0.5 + asin(clamp(direction.y, -1.0, 1.0)) / PI
   );
-  float stars = 0.0;
-  stars += pow(noise(uv * 500.0), 8.0) * 2.0;
-  stars += pow(noise(uv * 200.0 + 10.0), 6.0) * 3.0;
-  stars += pow(noise(uv * 100.0 + 20.0), 5.0) * 3.5;
-  stars += pow(noise(uv * 50.0 + 30.0), 4.0) * 4.0;
-  stars *= 0.9 + 0.1 * sin(uTime * 0.5 + noise(uv * 100.0) * 10.0);
-  vec3 starColor = mix(vec3(0.8, 0.9, 1.0), vec3(1.0, 0.9, 0.7), noise(uv * 50.0));
-  if (noise(uv * 70.0) > 0.97) {
-    starColor = mix(starColor, vec3(1.0, 0.5, 0.5), 0.8);
-  }
-  stars *= uStarBrightness;
-  return stars * starColor;
+  vec3 col = vec3(0.0);
+  float n1 = noise(uv * 900.0);
+  float n2 = noise(uv * 1600.0 + 17.3);
+  float n3 = noise(uv * 2600.0 + 41.7);
+  float stars =
+    smoothstep(0.965, 1.0, n1) * 1.8 +
+    smoothstep(0.975, 1.0, n2) * 1.2 +
+    smoothstep(0.985, 1.0, n3) * 2.5;
+  vec3 starColor = mix(
+    vec3(0.65, 0.78, 1.0),
+    vec3(1.0, 0.82, 0.48),
+    noise(uv * 35.0)
+  );
+  // Very soft galactic background so lensing has something visible to bend.
+  float band = exp(-pow(abs(direction.y) * 3.5, 2.0));
+  float nebula = band * (0.08 + 0.12 * noise(uv * 12.0));
+  col += stars * starColor;
+  col += nebula * vec3(0.35, 0.45, 0.75);
+  return col * uStarBrightness;
 }
 
 vec3 diskGlow(vec3 position, float intensity) {
@@ -321,7 +328,7 @@ const BlackHole = () => {
       gl.uniform1f(uniforms.uMass, mass);
       gl.uniform1f(uniforms.uDiskIntensity, diskIntensity);
       gl.uniform1f(uniforms.uGlowIntensity, 1.0);
-      gl.uniform1f(uniforms.uStarBrightness, 2.5);
+      gl.uniform1f(uniforms.uStarBrightness, 1.4);
       gl.uniform1f(uniforms.uTime, time);
       gl.uniform2f(uniforms.uResolution, canvas.width, canvas.height);
       gl.uniform3f(uniforms.uCameraPosition, camX, camY, camZ);
