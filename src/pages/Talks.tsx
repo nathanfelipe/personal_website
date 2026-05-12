@@ -35,7 +35,7 @@ const talks = [
     title: "EGU General Assembly 2026, Vienna",
     date: "May 2026",
     excerpt:
-      "Presenting new results on physics-informed neural networks and SINDy applied to the closure problem in kinetic plasma physics.",
+      "Presenting new results on physics-informed neural networks and sparse identificatino of nonlinear dynamics applied to the closure problem in kinetic plasma physics.",
     thumbnail: talkEgu1,
     content: `This week, I had the opportunity to present some of my latest results at the EGU General Assembly, an impressive event that brought together more than 15,000 participants over the course of the five days in Vienna!!
 
