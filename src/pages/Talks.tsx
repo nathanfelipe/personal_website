@@ -32,8 +32,8 @@ import talkEgu4 from "@/assets/talk_egu_4.jpg";
 
 const talks = [
   {
-    title: "EGU General Assembly 2025, Vienna",
-    date: "May 2025",
+    title: "EGU General Assembly 2026, Vienna",
+    date: "May 2026",
     excerpt:
       "Presenting new results on physics-informed neural networks and SINDy applied to the closure problem in kinetic plasma physics.",
     thumbnail: talkEgu1,
