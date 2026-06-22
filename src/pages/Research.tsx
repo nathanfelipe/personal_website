@@ -25,18 +25,18 @@ const Research = () => {
                 <span className="text-primary mt-1">◦</span>
                 <span>
                   High performance computation of fully kinetic particle-in-cell simulations (HPC systems: VSC
-                  (Belgium), LUMI (Finland))
+                  (Belgium), LUMI (Finland), BSC (Spain)).
                 </span>
               </li>
               <li className="flex gap-3">
                 <span className="text-primary mt-1">◦</span>
-                <span>Analysis of solar wind in-situ data (e.g. Magnetospheric Multiscale Mission)</span>
+                <span>Analysis of solar wind in-situ data (e.g. Magnetospheric Multiscale Mission).</span>
               </li>
               <li className="flex gap-3">
                 <span className="text-primary mt-1">◦</span>
                 <span>
                   Sparse identification of nonlinear dynamics, physics informed neural networks, and other ML techniques
-                  and AI architechtures (e.g. FCNN, MLP)
+                  and AI architechtures (e.g. FCNN, MLP).
                 </span>
               </li>
             </ul>
