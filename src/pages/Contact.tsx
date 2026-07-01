@@ -29,7 +29,7 @@ const Contact = () => {
         <div className="w-12 h-px bg-white/30" />
         <h1 className="text-3xl md:text-4xl font-serif text-white">Get in touch</h1>
         <p className="text-sm text-white/50 max-w-lg">
-          Feel free to reach out for collaborations, questions, or just to say hello.
+          Feel free to reach out for collaborations, questions, or just to say hello. This page's backend is under construction, please contact me at felipenathan.deoliveiralopes at kuleuven dot be. 
         </p>
       </div>
 
