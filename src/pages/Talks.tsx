@@ -29,8 +29,26 @@ import talkEgu1 from "@/assets/talk_egu_1.jpg";
 import talkEgu2 from "@/assets/talk_egu_2.jpg";
 import talkEgu3 from "@/assets/talk_egu_3.jpg";
 import talkEgu4 from "@/assets/talk_egu_4.jpg";
+import kiel1 from "@/assets/idcpps7_1.jpg";
+import kiel2 from "@/assets/idcpps7_2.jpg";
+import kiel3 from "@/assets/idcpps7_3.jpg";
 
 const talks = [
+    {
+    title: "7th International Conference on Data-Driven Plasma Science, Germany",
+    date: "August 2026",
+    excerpt:
+      "Presenting my work at the 7th ICDDPS conference, in Kiel, Germany.",
+    thumbnail: kiel1,
+    content: `From August 3rd to 7th, I had the interesting opportunity to present my work at the 7th International Conference on Data-Driven Plasma Science.
+
+It was a great experience to exchange ideas with scientists from around the world, including researchers from Google DeepMind and NVIDIA, and to receive valuable feedback on my work.
+
+I also had the chance to explore a bit of Kiel’s history, which included a visit to a retired World War II submarine and learning about the city’s century-old relevance in shipbuilding.
+
+A memorable week. Naturally, thank you to the organizers for the invitation and for putting together such a great event!`,
+    images: [kiel1, kiel2, kiel3],
+  },
   {
     title: "EGU General Assembly 2026, Vienna",
     date: "May 2026",
