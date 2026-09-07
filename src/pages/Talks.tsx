@@ -29,9 +29,9 @@ import talkEgu1 from "@/assets/talk_egu_1.jpg";
 import talkEgu2 from "@/assets/talk_egu_2.jpg";
 import talkEgu3 from "@/assets/talk_egu_3.jpg";
 import talkEgu4 from "@/assets/talk_egu_4.jpg";
-import kiel1 from "@/assets/idcpps7_1.jpg";
-import kiel2 from "@/assets/idcpps7_2.jpg";
-import kiel3 from "@/assets/idcpps7_3.jpg";
+import kiel1 from "@/assets/idcpps7_1.jpeg";
+import kiel2 from "@/assets/idcpps7_2.jpeg";
+import kiel3 from "@/assets/idcpps7_3.jpeg";
 
 const talks = [
     {
