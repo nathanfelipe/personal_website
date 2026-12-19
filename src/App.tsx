@@ -14,6 +14,7 @@ import Contact from "./pages/Contact";
 import BlackHole from "./pages/BlackHole";
 import Heliophysics from "./pages/Heliophysics";
 import NuclearFusion from "./pages/NuclearFusion";
+import StellarDynamo from "./pages/StellarDynamo";
 
 import InteractivePlasma from "./pages/InteractivePlasma";
 import VisitedCountries from "./pages/VisitedCountries";
@@ -40,6 +41,7 @@ const App = () => (
               <Route path="/interactive-plasma/blackhole" element={<BlackHole />} />
               <Route path="/interactive-plasma/heliophysics" element={<Heliophysics />} />
               <Route path="/interactive-plasma/nuclear-fusion" element={<NuclearFusion />} />
+              <Route path="/interactive-plasma/stellar-dynamo" element={<StellarDynamo />} />
               
               <Route path="/visited-countries" element={<VisitedCountries />} />
               <Route path="*" element={<NotFound />} />
