@@ -15,6 +15,7 @@ import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 
 const TWO_PI = Math.PI * 2;
+const FIELD_PERIODS = 5;
 
 type ConfinementMode = "stellarator" | "helical" | "tokamak";
 
@@ -405,15 +406,15 @@ function createPlasmaShaderMaterial(isCore: boolean): THREE.ShaderMaterial {
         vec3 col;
         float alpha;
         if (uIsCore > 0.5) {
-          col = mix(warmMid, hotCore, 0.55 + 0.45 * bands);
-          alpha = (0.16 + 0.24 * ndotv + 0.14 * fresnel) * (0.55 + 0.45 * uTemp);
+          col = mix(warmMid, hotCore, 0.50 + 0.45 * bands);
+          alpha = (0.12 + 0.18 * ndotv + 0.10 * fresnel) * (0.50 + 0.35 * uTemp);
         } else {
-          col = mix(coolEdge, warmMid, clamp(0.35 + 0.45 * filament + tNorm * 0.25, 0.0, 1.0));
-          col = mix(col, hotCore, fresnel * (0.28 + 0.35 * tNorm));
-          alpha = (0.13 + 0.52 * fresnel) * filament * (0.42 + 0.32 * uTemp);
+          col = mix(coolEdge, warmMid, clamp(0.32 + 0.45 * filament + tNorm * 0.22, 0.0, 1.0));
+          col = mix(col, hotCore, fresnel * (0.24 + 0.30 * tNorm));
+          alpha = (0.09 + 0.42 * fresnel) * filament * (0.36 + 0.26 * uTemp);
         }
 
-        gl_FragColor = vec4(col * (0.8 + 0.4 * uTemp), clamp(alpha, 0.0, 0.85));
+        gl_FragColor = vec4(col * (0.72 + 0.30 * uTemp), clamp(alpha, 0.0, 0.78));
       }
     `,
   });
@@ -562,18 +563,20 @@ const Stellarator = () => {
       0.05,
       150
     );
-    camera.position.set(5.6, 3.6, 5.8);
+    const camScale = mount.clientWidth < mount.clientHeight ? 1.42 : 1.0;
+    camera.position.set(5.6 * camScale, 3.6 * camScale, 5.8 * camScale);
 
     const controls = new OrbitControls(camera, renderer.domElement);
     controls.enableDamping = true;
     controls.dampingFactor = 0.06;
     controls.enablePan = false;
     controls.minDistance = 3.6;
-    controls.maxDistance = 14.5;
+    controls.maxDistance = 16.5;
     controls.target.set(0, 0, 0);
 
     resetCameraFnRef.current = () => {
-      camera.position.set(5.6, 3.6, 5.8);
+      const s = mount.clientWidth < mount.clientHeight ? 1.42 : 1.0;
+      camera.position.set(5.6 * s, 3.6 * s, 5.8 * s);
       controls.target.set(0, 0, 0);
       controls.update();
     };
@@ -597,14 +600,13 @@ const Stellarator = () => {
 
     const majorRadius = 2.25;
     const minorRadius = 0.48;
-    const fieldPeriods = 5;
 
     const getConfig = (): GeometryConfig => ({
       mode: paramsRef.current.mode,
       majorRadius,
       minorRadius,
       twist: paramsRef.current.twist,
-      fieldPeriods,
+      fieldPeriods: FIELD_PERIODS,
       cutaway: paramsRef.current.cutaway,
     });
 
@@ -752,7 +754,7 @@ const Stellarator = () => {
         const maxTurns = cfg.cutaway ? 0.82 : 2.0;
         for (let s = 0; s <= lineSteps; s++) {
           const u = (s / lineSteps) * TWO_PI * maxTurns;
-          const v = v0 + iota * u + 0.16 * Math.sin(fieldPeriods * u);
+          const v = v0 + iota * u + 0.16 * Math.sin(FIELD_PERIODS * u);
           pts.push(confinementPoint(u, v, rho, cfg));
         }
         const geo = new THREE.BufferGeometry().setFromPoints(pts);
@@ -1209,7 +1211,7 @@ const Stellarator = () => {
             <div className="flex justify-between">
               <span>Symmetry</span>
               <span className="text-white/85">
-                {mode === "tokamak" ? "Axisymmetric" : `${fieldPeriods} Field Periods`}
+                {mode === "tokamak" ? "Axisymmetric" : `${FIELD_PERIODS} Field Periods`}
               </span>
             </div>
           </div>
