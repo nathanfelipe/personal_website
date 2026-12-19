@@ -5,20 +5,30 @@ const visualizations = [
   {
     to: "/interactive-plasma/blackhole",
     label: "Black Hole",
-    date: "Astrophysics",
-    description: "Schwarzschild black hole with accretion disk and gravitational lensing (not optimized for phones)",
+    date: "Relativistic Astrophysics",
+    description:
+      "Real-time Schwarzschild geodesic ray-tracing with relativistic Doppler beaming, photon ring, and gravitational lensing.",
+  },
+  {
+    to: "/interactive-plasma/stellar-dynamo",
+    label: "Stellar Dynamo",
+    date: "Stellar Astrophysics",
+    description:
+      "Octant-cutaway hydromagnetic dynamo showing internal convection, tachocline shear, Hale cycles, and dipolar-to-multipolar field transitions.",
   },
   {
     to: "/interactive-plasma/heliophysics",
     label: "Heliophysics",
     date: "Space Physics",
-    description: "Solar wind and magnetospheric plasma dynamics (under construction...)",
+    description:
+      "Interactive Earth magnetosphere in GSM coordinates with dynamic solar wind compression, IMF Bz reconnection, and bow shock deflection.",
   },
   {
     to: "/interactive-plasma/nuclear-fusion",
     label: "Nuclear Fusion",
     date: "Laboratory Plasma",
-    description: "Tokamak plasma confinement and fusion reactions (under construction...)",
+    description:
+      "3D magnetic confinement plasma comparing Wendelstein 7-X modular stellarator, helical, and tokamak geometries with Larmor orbits.",
   },
 ];
 
