@@ -13,7 +13,9 @@ const Research = () => {
             virtually collisionless astrophysical plasmas. The research combines high-resolution kinetic simulations
             with in-situ spacecraft observations. It involves unsupervised clustering and sparse identification of
             nonlinear dynamics, among other machine learning techniques. The work is conducted at the Centre for
-            Mathematical Plasma Astrophysics (CmPA) within the Department of Mathematics at KU Leuven.
+            Mathematical Plasma Astrophysics (CmPA) within the Department of Mathematics at KU Leuven. In addition to
+            my research, my role at KU Leuven includes supervising bachelor's projects on machine learning and dynamical 
+            systems, as well as serving as a teaching assistant for differential equations and linear algebra.
           </p>
         </div>
 
